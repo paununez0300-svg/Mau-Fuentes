@@ -1,0 +1,135 @@
+---
+name: mau-fuentes
+description: Estilo de edición de los reels de Mau Fuentes (IA, tech y negocios): azul eléctrico, blanco y negro; subtítulo Montserrat de una palabra a la altura del pecho; escenas con infografía animada, chats de celular, tarjetas y sonidos sincronizados. Úsalo siempre que Pau pida un video, reel, storyboard o cambio para Mau Fuentes (o "Mau"), junto con editor-reels para el proceso técnico.
+---
+
+# Reels de Mau Fuentes
+
+Mau Fuentes habla a cámara de **IA aplicada a negocios reales** (ventas, atención a clientes, automatización, inmobiliarias, etc.). Es cliente de Pau: **nunca uses el brand kit de Pau** (rosa, vino, matcha, Fraunces, Caveat) en sus videos.
+
+Para el proceso técnico (instalar, transcribir, cortar pausas, render, storyboard, entrega) sigue la skill `editor-reels`. Esta skill define **cómo se ve, se mueve y suena** un video de Mau.
+
+**Regla principal: mismo sistema visual, gráficos nuevos en cada video.** Los colores, letras, subtítulos, ritmo y sonidos se mantienen fijos. Los motion graphics se inventan otra vez para cada guion: cada idea del texto se vuelve una mini infografía que la ilustra. No copies las escenas del reel 01 si el tema no las pide. Usa el catálogo de abajo como vocabulario, no como plantilla.
+
+## Ejemplo aprobado
+
+- Reel 01, "pierdes clientes por tardarte en contestar" (46.7 s). Código: `editor-video/src/tech/Tech01.tsx` (composición `Tech01` en `src/Root.tsx`). Úsalo como base técnica: copia a `src/tech/MauXX.tsx` y cambia escenas, tiempos y textos.
+- Cuadros del video aprobado: `referencias/reel01-aprobado.jpg`. Míralo con Read antes de empezar.
+- Subtítulo de referencia: `referencias/subtitulo-referencia.jpg`.
+
+## Colores (solo estos)
+
+| Token | Hex | Uso |
+|---|---|---|
+| azul | `#1F5BFF` | acento: cajas de palabra clave, barras, burbujas propias, bordes, brillos, barra de progreso, barrido |
+| azulClaro | `#6E9BFF` | acentos sobre negro (títulos de tarjeta, rayo, cursor) |
+| negro | `#0A0A0B` | fondos de escena "golpe", tarjetas oscuras, chips oscuros |
+| blanco | `#FFFFFF` | fondos de infografía, chips, tarjetas, texto sobre negro |
+| gris | `#ECEEF2` | burbujas ajenas, tarjetas claras, pistas de barras |
+| grisTxt | `#7A7F8C` | texto secundario ("ahora", "sin contestar…") |
+
+No metas otros colores (ni rojo, ni verde, ni morado). Los "no" se muestran con gris tachado con una línea azul, no con rojo. Usa el azul con medida: una cosa azul por momento es lo que jala la vista.
+
+## Tipografía
+
+- **Gráficos y títulos:** Inter (`@fontsource/inter` 500/700/800/900). Títulos en 900 con `letter-spacing: -0.055em`, apretados como grotesca de póster. Texto de UI (chats, notificaciones) en 600–800.
+- **Subtítulos:** Montserrat ExtraBold 800 (`@fontsource/montserrat`).
+- Sin emojis en el render (Chromium no los tiene): los íconos se dibujan en SVG simple (maletín, calendario, rayo, check, reloj, flecha, burbuja de chat, personita).
+
+## Subtítulos (fijos, Pau los pidió así)
+
+- **Una palabra a la vez**, en minúsculas, sin puntuación (`¿?¡!.,` fuera).
+- Montserrat 800, **84 px**, `letter-spacing: -0.035em`.
+- Blancos con sombra oscura difusa: `0 0 16px rgba(0,0,0,.85), 0 3px 8px rgba(0,0,0,.9), 0 0 32px rgba(0,0,0,.55)`. Sobre fondo blanco van en negro sin sombra.
+- **Fijos a la altura del pecho:** `paddingTop: 1450` (centro en y ≈ 1490 de 1920). No se mueven entre escenas.
+- Sin cajas de color ni palabras clave resaltadas en el subtítulo: el énfasis va en los gráficos.
+- Entrada mínima: escala 0.92 → 1 en 2 cuadros.
+- Se ocultan solo cuando la misma frase ya está gigante en pantalla (pantallas negras de frase) y durante la burbuja final "sígueme".
+
+## Reglas de composición (de las notas de Pau)
+
+1. **Nada tapa la cara.** Ni sellos, ni chips, ni encuestas, ni CTAs. Cuando la cara está en pantalla completa, los gráficos van **arriba de la cabeza** (y ≈ 380–720, sobre el techo o fondo) o **entre la barbilla y el subtítulo** solo si caben (y ≈ 1080–1430). Revisa cuadros fijos de cada escena antes de renderizar.
+2. **Sin filtros de color en la cara.** Nada de duotono azul ni blanco y negro. Los "golpes" se hacen a color: zoom de golpe, temblor de 9 cuadros y flash blanco.
+3. **Cuando la cara se encoge, va en tarjeta vertical**, no en círculo: 380×470 px, esquinas de 36, borde azul de 6 px, centrada arriba (top 200), con `objectPosition: 50% 40%` y escala 1.2. Se ve completa la cabeza y los hombros. El círculo recortaba la cara y Pau lo rechazó.
+4. **Nada de dibujitos a mano** (garabatos, monitos). El estilo es limpio, tipo UI de producto.
+5. Zona segura: el contenido gráfico va entre y ≈ 200 y y ≈ 1430. Arriba de 200 está la barra de Instagram; de 1450 hacia abajo va el subtítulo, y luego la descripción de IG.
+6. Grafismo plano: sombras suaves (`0 14–30px 40–70px rgba(10,20,60,.16–.35)`) y brillo azul en lo importante. Sin degradados de colores.
+
+## Ritmo y retención
+
+- Cambia de "modo" de escena **cada 2–4 s**. Alterna entre:
+  - **cara** a pantalla completa con acercamientos en cada frase (zoom de 1.0 a 1.38) y un empuje lento constante (`1 + cuadro × 0.0006`);
+  - **infografía sobre blanco** con la cara en tarjeta arriba;
+  - **pantalla negra de frase** con la cara en tarjeta arriba;
+  - **celular** sobre la cara desenfocada (`blur 18px`, brillo 0.45).
+- **Barra de progreso azul** arriba (12 px, con brillo) todo el video.
+- **Barrido azul** en diagonal (6 cuadros) en cada cambio de modo.
+- **Gancho (0–3.5 s):** etiqueta negra pequeña con punto azul (p. ej. "IA · NEGOCIOS"), pregunta grande en blanco y la palabra clave en caja azul inclinada −2°. Sobre la cara, arriba de la cabeza.
+- **Cierre:** CTA con interacción (botón "Seguir" que un cursor presiona y cambia a "Siguiendo ✓", o una burbuja tipo mensaje), y luego 0.9 s de pantalla negra con la frase de despedida (en el reel 01 "nos vemos **mañana**", con la última palabra en caja azul).
+- Para que comenten: una encuesta A/B/C o una pregunta que termina en un chip azul "comenta …" con flecha que rebota (arriba de la cabeza).
+
+## Movimiento
+
+- Todo entra con **spring** (`damping` 8–14, `mass` 0.6): escala 0→1 con rebote. Damping bajo (8–9) para golpes y sellos, alto (13–14) para tarjetas y paneles.
+- Sellos y cajas de énfasis entran rotados (−3° a −10°) y se asientan.
+- Chips flotantes se mecen: `rotate(r + sin(frame/9)·1.5°)`.
+- Las tarjetas entran deslizándose desde lados opuestos cuando se comparan (tú vs. competencia).
+- Los números y estados se animan, no aparecen: contadores que corren (5 min → 1 AÑO), cronómetros (00:00:00 → 02:00:00), barras que crecen, personitas que se pintan una por una, texto que se escribe con cursor `_` parpadeando.
+- Los tachados se dibujan con una línea azul que crece en 0.18 s.
+- Brillos que laten (`boxShadow` con `sin(frame/4)`).
+
+## Catálogo de escenas (vocabulario, no plantilla)
+
+Elige o inventa una por idea del guion. Que cada infografía cuente lo que Mau dice en ese momento.
+
+| Idea del guion | Escena que funcionó |
+|---|---|
+| un dato o estadística | personitas o íconos que se pintan de azul + número gigante (azul) con su unidad en negro |
+| mensajes, clientes escribiendo | notificaciones tipo iOS que bajan y se apilan (app, mensaje, "ahora") |
+| comparación de velocidad o resultado | carrera de barras horizontales; la ganadora en azul + sello negro "VENDIDO ✓" |
+| "no X, ni Y, sino Z" | pantalla negra: X e Y salen y se tachan, Z entra en caja azul grande con rayo y brillo |
+| tú vs. otro | dos tarjetas (gris "TÚ" vs. negra "TU COMPETENCIA") con cronómetro, burbujas y sello |
+| un concepto central (IA, automatización) | pantalla negra con cuadrícula azul que se mueve, palabra gigante azul con brillo, subtítulo que se escribe |
+| cómo funciona la IA | celular con chat del "Asistente" (avatar azul "IA", "en línea 24/7"), "escribiendo…", respuesta azul, chip "10 seg", tarjeta de resultado ("Cita agendada ✓") |
+| tiempo perdido | burbuja "Visto · sin respuesta" + chip de reloj con contador que escala hasta lo absurdo |
+| situaciones de la vida diaria | chips blancos con ícono SVG azul (chambeando, en junta, cenando) arriba de la cabeza |
+| beneficio para el dueño | interruptor tipo iOS que se prende ("modo vida ON") |
+| pregunta al público | encuesta blanca compacta con opciones A/B/C que salen una por una → chip "comenta A, B o C" |
+
+Ideas para variar en otros temas (mismo sistema): dashboard con métricas que suben, flujo de pasos con flechas que se conectan, inbox que se vacía solo, calendario que se llena, buscador que escribe una consulta, ticket o factura que se genera, mapa de propiedades con pines que se prenden, embudo de ventas, antes/después en dos tarjetas, lista de tareas que se palomea sola.
+
+## Sonidos (`editor-video/public/sfx/`)
+
+Sincroniza un sonido con **cada** animación. Volúmenes entre 0.25 y 0.7, por debajo de la voz.
+
+| Momento | Sonido |
+|---|---|
+| cambio de escena / barrido | `whoosh` 0.3–0.4 |
+| algo entra (chip, tarjeta, burbuja) | `pop` 0.35–0.5 |
+| golpe de énfasis / frase grande | `golpe` 0.5–0.7 |
+| tachado | `scratch` 0.35 |
+| notificación, respuesta de la IA, logro | `ding` 0.3–0.35 |
+| venta / dinero / cita cerrada | `kaching` 0.45–0.55 |
+| tiempo corriendo | `tictac` 0.45; cuando llega al extremo, `alarma` 0.35 |
+| fracaso / "cliente perdido" | `trombon` 0.4 |
+| texto que se escribe, opciones, personitas | `tecla` 0.3–0.4 (una cada ~0.08 s) |
+| chips que saltan, "comenta" | `boing` 0.4–0.45 |
+| clic final (seguir) | `camara` 0.55 + `ding` |
+
+Su voz siempre es la original (sin efectos), con el audio a −14 LUFS. La música la agrega Pau desde la app de Instagram.
+
+## Proceso y aprobación
+
+1. Corte base, transcripción y pausas como en `editor-reels`. Corrige las palabras mal transcritas (p. ej. "Sea honesto" → "Sé honesto").
+2. Escribe el plan de escenas por frase. Cada 2–4 s algo nuevo, y en cada escena revisa que nada tape la cara.
+3. Revisa cuadros fijos (hoja de 8–12 cuadros) antes del render completo.
+4. Haz un render de **vista previa** y publica el storyboard interactivo (panel de aprobación con colección nueva por versión). **No exportes el final hasta que Pau apruebe todo en el panel.** Lee sus notas con `ArtifactData` (también las de colecciones anteriores) y aplícalas.
+5. Exporta a `pendientes/` (git las ignora), mándalo con SendUserFile y agrega portada, caption con la voz de Mau (directa, mexicana: "la neta", "chambeando", "cañón") y el recordatorio de la música.
+
+## Lo que Pau rechazó (no repetir)
+
+- Filtro azul o duotono sobre la cara.
+- La cara en círculo (se recorta).
+- Sellos o chips encima de la cara ("DATO REAL", "comenta A, B o C").
+- Dibujitos a mano.
+- Subtítulos grandes con cajas azules en las palabras clave arriba de la cabeza (los cambió por los de Montserrat al pecho).
