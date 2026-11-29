@@ -49,7 +49,7 @@ No metas otros colores (ni rojo, ni verde, ni morado). Los "no" se muestran con 
 ## Reglas de composición (de las notas de Pau)
 
 1. **Nada tapa la cara.** Ni sellos, ni chips, ni encuestas, ni CTAs. Cuando la cara está en pantalla completa, los gráficos van **arriba de la cabeza** (y ≈ 380–720, sobre el techo o fondo) o **entre la barbilla y el subtítulo** solo si caben (y ≈ 1080–1430). Revisa cuadros fijos de cada escena antes de renderizar.
-2. **Sin filtros de color en la cara.** Nada de duotono azul ni blanco y negro. Los "golpes" se hacen a color: zoom de golpe, temblor de 9 cuadros y flash blanco.
+2. **Sin filtros de color en la cara.** Nada de duotono azul ni blanco y negro. Los "golpes" se hacen a color: zoom con ease y flash blanco suave (el temblor se quitó por los criterios de animación).
 3. **Cuando la cara se encoge, va en tarjeta vertical**, no en círculo: 380×470 px, esquinas de 36, borde azul de 6 px, centrada arriba (top 200), con `objectPosition: 50% 40%` y escala 1.2. Se ve completa la cabeza y los hombros. El círculo recortaba la cara y Pau lo rechazó.
 4. **Nada de dibujitos a mano** (garabatos, monitos). El estilo es limpio, tipo UI de producto.
 5. Zona segura: el contenido gráfico va entre y ≈ 200 y y ≈ 1430. Arriba de 200 está la barra de Instagram; de 1450 hacia abajo va el subtítulo, y luego la descripción de IG.
@@ -68,11 +68,23 @@ No metas otros colores (ni rojo, ni verde, ni morado). Los "no" se muestran con 
 - **Cierre:** CTA con interacción (botón "Seguir" que un cursor presiona y cambia a "Siguiendo ✓", o una burbuja tipo mensaje), y luego 0.9 s de pantalla negra con la frase de despedida (en el reel 01 "nos vemos **mañana**", con la última palabra en caja azul).
 - Para que comenten: una encuesta A/B/C o una pregunta que termina en un chip azul "comenta …" con flecha que rebota (arriba de la cabeza).
 
+## Criterios de animación: que no parezca editado con IA (obligatorio en TODOS los videos)
+
+Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude para que tus videos no parezcan editados con IA", nov 2026). Mandan sobre cualquier animación anterior de esta skill.
+
+1. **No sobreanimar: solo tres animaciones.** `slideLeft`, `slideUp` y `fadeIn` (y su salida). Nada de rebotes (`spring` con rebote), giros, temblores, escalas que se pasan ni elementos que se mecen. Si una animación no es una de las tres, no va.
+2. **Ease in + ease out en todo.** Todo arranca y frena suave con la misma curva (`EASE` = bezier 0.42, 0, 0.58, 1), ~0.45 s por entrada o salida. Nunca movimiento lineal ni cortes de golpe en gráficos.
+3. **Motion blur siempre.** Mientras algo se mueve lleva desenfoque proporcional a su velocidad; en reposo, cero. Ya viene en `slideLeft`/`slideUp` de `editor-video/src/movimiento.ts`.
+4. **Zonas seguras de la plataforma.** Pregunta o confirma para qué red es el video. Nada de texto ni gráficos en la interfaz: Instagram Reels deja libre `x 60–930, y 220–1500` (sin la barra de arriba, los botones de la derecha ni el caption de abajo); TikTok y Shorts en `ZONA_SEGURA`. Revisa cada gráfico con `dentroDeZona()` antes del render.
+5. **Identidad.** Usa solo las fuentes, colores y reglas de la marca (su skill) y respeta su lista de "lo que nunca debe hacer".
+
+**En código:** `import {slideLeft, slideUp, fadeIn, EASE, ZONA_SEGURA, dentroDeZona} from '../movimiento';` → `style={slideUp(frame, t0, {salida: hasta})}`. El texto que se escribe letra por letra (con tecla) sigue permitido, porque no es animación de movimiento; cada palabra que aparece puede entrar con `fadeIn`.
+
 ## Movimiento
 
-- Todo entra con **spring** (`damping` 8–14, `mass` 0.6): escala 0→1 con rebote. Damping bajo (8–9) para golpes y sellos, alto (13–14) para tarjetas y paneles.
+- ~~Todo entra con spring con rebote~~ → **reemplazado por los criterios de animación**: tarjetas, paneles y sellos entran con `slideUp`/`slideLeft`/`fadeIn`, ease in-out y motion blur (`src/movimiento.ts`).
 - Sellos y cajas de énfasis entran rotados (−3° a −10°) y se asientan.
-- Chips flotantes se mecen: `rotate(r + sin(frame/9)·1.5°)`.
+- ~~Chips flotantes se mecen~~ → quietos una vez que entran (criterio 1).
 - Las tarjetas entran deslizándose desde lados opuestos cuando se comparan (tú vs. competencia).
 - Los números y estados se animan, no aparecen: contadores que corren (5 min → 1 AÑO), cronómetros (00:00:00 → 02:00:00), barras que crecen, personitas que se pintan una por una, texto que se escribe con cursor `_` parpadeando.
 - Los tachados se dibujan con una línea azul que crece en 0.18 s.

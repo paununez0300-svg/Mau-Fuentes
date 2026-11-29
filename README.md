@@ -9,3 +9,13 @@ Todo lo necesario para editar reels de Mau Fuentes (IA, tech y negocios) con el 
 - `sfx/`: efectos de sonido sin derechos (hechos con ffmpeg; `sonidos.sh` los regenera).
 
 Regla principal: mismo sistema visual en todos los videos, pero los motion graphics se inventan de nuevo según lo que dice cada guion.
+
+## Criterios de animación (obligatorios desde nov 2026)
+
+1. Solo `slideLeft`, `slideUp`, `fadeIn` (sin rebotes, giros, temblores ni cosas que se mecen).
+2. Ease in + ease out en todo.
+3. Motion blur mientras algo se mueve.
+4. Zonas seguras de la plataforma (Instagram Reels: x 60–930, y 220–1500).
+5. Identidad de la marca: fuentes, colores y lo que nunca se hace.
+
+Código listo en `codigo/movimiento.ts` (va en `editor-video/src/movimiento.ts` del repo PauTheCreative). Los videos ya aprobados no se tocaron; aplica a los nuevos.
