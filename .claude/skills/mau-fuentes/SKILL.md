@@ -68,14 +68,15 @@ No metas otros colores (ni rojo, ni verde, ni morado). Los "no" se muestran con 
 - **Cierre:** CTA con interacción (botón "Seguir" que un cursor presiona y cambia a "Siguiendo ✓", o una burbuja tipo mensaje), y luego 0.9 s de pantalla negra con la frase de despedida (en el reel 01 "nos vemos **mañana**", con la última palabra en caja azul).
 - Para que comenten: una encuesta A/B/C o una pregunta que termina en un chip azul "comenta …" con flecha que rebota (arriba de la cabeza).
 
-## Narrativa: un chisme con valor (regla de Pau para TODO lo que pida)
+## Narrativa: piensa como director de cine (regla de Pau para TODO lo que pida)
 
-Todo guion, video, carrusel o caption se cuenta como un chisme que vale la pena: dinámico, cercano, con ganas de contarlo.
-1. **Hook que abre un ciclo** en 1–2 s: la afirmación fuerte + la promesa de lo que viene ("y lo que las reemplaza te lo cuento al final 👀", "te cuento un chisme 🤫").
-2. **Ritmo:** cada sección agrega algo nuevo (un dato, un ejemplo, un chat, una comparación); nada de párrafos de relleno.
-3. **Recordatorio a la mitad** que mantiene el ciclo abierto ("pero espérate…", "y ahora sí…").
-4. **Lo más interesante va al final**, justo antes del CTA: el remate, el giro o la revelación (p. ej. "y lo más fuerte: es el mismo sistema con el que estamos creciendo esta cuenta 🧪"). Nunca lo gastes al inicio.
-5. **CTA** después del remate, corto.
+Todo guion, video, carrusel o caption se cuenta como una película, no como una lista. Pau rechazó lo literal: nunca anuncies la estructura ("te cuento un chisme", "lo mejor viene al final", "quédate hasta el final", "y ahora sí").
+1. **Arranca en medio de la historia** (in medias res): una escena concreta con tensión desde el cuadro 0. Si no hay personaje real, el protagonista es quien ve ("llevas dos años pagándole a una agencia…"). Nunca inventes casos reales.
+2. **Sube la tensión con conectores**, no con secciones: "y eso que…", "pero…", "así que…", "y ahí…", "hasta que…", "porque…". Cada escena complica la anterior.
+3. **El tema se revela tarde**, como el título de una película, cuando ya se entendió por qué importa ("por eso las agencias de marketing se están muriendo").
+4. **El valor llega en el clímax** (el sistema, la tabla, los pasos) y **cierra con un eco del inicio** (si empezó en "dejas de pagar y todo se apaga", termina en "cada video sigue trabajando aunque dejes de pagar").
+5. **CTA** corto, después del clímax.
+6. En pantalla, sin etiquetas que expliquen la estructura ("EL PROBLEMA", "POR QUÉ SE MUEREN"): la imagen cuenta la escena.
 
 ## Criterios de animación: que no parezca editado con IA (obligatorio en TODOS los videos)
 
