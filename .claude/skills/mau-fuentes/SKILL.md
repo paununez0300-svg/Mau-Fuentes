@@ -68,6 +68,15 @@ No metas otros colores (ni rojo, ni verde, ni morado). Los "no" se muestran con 
 - **Cierre:** CTA con interacción (botón "Seguir" que un cursor presiona y cambia a "Siguiendo ✓", o una burbuja tipo mensaje), y luego 0.9 s de pantalla negra con la frase de despedida (en el reel 01 "nos vemos **mañana**", con la última palabra en caja azul).
 - Para que comenten: una encuesta A/B/C o una pregunta que termina en un chip azul "comenta …" con flecha que rebota (arriba de la cabeza).
 
+## Narrativa: un chisme con valor (regla de Pau para TODO lo que pida)
+
+Todo guion, video, carrusel o caption se cuenta como un chisme que vale la pena: dinámico, cercano, con ganas de contarlo.
+1. **Hook que abre un ciclo** en 1–2 s: la afirmación fuerte + la promesa de lo que viene ("y lo que las reemplaza te lo cuento al final 👀", "te cuento un chisme 🤫").
+2. **Ritmo:** cada sección agrega algo nuevo (un dato, un ejemplo, un chat, una comparación); nada de párrafos de relleno.
+3. **Recordatorio a la mitad** que mantiene el ciclo abierto ("pero espérate…", "y ahora sí…").
+4. **Lo más interesante va al final**, justo antes del CTA: el remate, el giro o la revelación (p. ej. "y lo más fuerte: es el mismo sistema con el que estamos creciendo esta cuenta 🧪"). Nunca lo gastes al inicio.
+5. **CTA** después del remate, corto.
+
 ## Criterios de animación: que no parezca editado con IA (obligatorio en TODOS los videos)
 
 Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude para que tus videos no parezcan editados con IA", nov 2026). Mandan sobre cualquier animación anterior de esta skill.
