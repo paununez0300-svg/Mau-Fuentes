@@ -181,23 +181,21 @@ Ideas para variar en otros temas (mismo sistema): dashboard con métricas que su
 
 ## Sonidos (`editor-video/public/sfx/`)
 
-Sincroniza un sonido con **cada** animación. Volúmenes entre 0.25 y 0.7, por debajo de la voz.
+**Estilo que eligió Pau (dic 2026): solo `click` y `whoosh2`, bien audibles.** Nada de campanitas, caja registradora, trombón, tic-tac, resortes ni teclas: Pau siente que el click + whoosh "se escucha mejor".
 
 | Momento | Sonido |
 |---|---|
-| cambio de escena / barrido | `whoosh` 0.3–0.4 |
-| algo entra (chip, tarjeta, burbuja) | `pop` 0.35–0.5 |
-| golpe de énfasis / frase grande | `golpe` 0.5–0.7 |
-| tachado | `scratch` 0.35 |
-| notificación, respuesta de la IA, logro | `ding` 0.3–0.35 |
-| venta / dinero / cita cerrada | `kaching` 0.45–0.55 |
-| tiempo corriendo | `tictac` 0.45; cuando llega al extremo, `alarma` 0.35 |
-| fracaso / "cliente perdido" | `trombon` 0.4 |
-| texto que se escribe, opciones, personitas | `tecla` 0.3–0.4 (una cada ~0.08 s) |
-| chips que saltan, "comenta" | `boing` 0.4–0.45 |
-| clic final (seguir) | `camara` 0.55 + `ding` |
+| algo entra (texto, chip, tarjeta, burbuja, número, sello, botón) | `click` 0.55 |
+| cambio de sección / escena | `whoosh2` 0.5 |
+
+- Un click por cada elemento que aparece; si dos caen a menos de 0.15 s, deja solo uno. Nada de ráfagas de teclas.
+- Los dos sonidos se generan con `sfx/click_whoosh.py` (click corto y brillante de ~45 ms; whoosh de aire que sube y baja en 0.42 s). Copia `click.wav` y `whoosh2.wav` a `editor-video/public/sfx/`.
+- Volumen: presentes, sin tapar la voz y sin saturar (pico de la mezcla por debajo de −1 dBFS).
+- Ejemplo aplicado: `editor-video/src/tech/MauEp3Pau.tsx` (lista `SFX_PAU`).
 
 Su voz siempre es la original (sin efectos), con el audio a −14 LUFS. La música la agrega Pau desde la app de Instagram.
+
+**Si Pau manda su propio corte** (ya con color, audio, zooms o título hechos en CapCut): úsalo tal cual. Nada de filtros, desenfoque, oscurecer, zoom ni normalizar su audio; solo animaciones, subtítulos y sonidos encima. Las tarjetas van arriba (cielo) y lejos de la barbilla: revisa cada toma, porque la cara cambia de altura.
 
 ## Proceso y aprobación
 
