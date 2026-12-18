@@ -490,23 +490,42 @@ const Progreso: React.FC = () => {
   return <div style={{position: 'absolute', left: 0, top: 0, height: 12, width: `${(100 * t) / DUR_TOTAL}%`, background: K.azul, boxShadow: '0 0 20px rgba(31,91,255,.8)'}} />;
 };
 // ===================== Sonidos =====================
-const tecla = (a: number, n: number, paso = 0.09, v = 0.3): [number, string, number][] => Array.from({length: n}).map((_, k) => [a + k * paso, 'tecla', v]);
+// Solo los sonidos que Pau prefiere (dic 2026): click, typewriting, camera shutter y whoosh. Bajitos, debajo de la voz.
+// Hechos a partir de su referencia: sfx/sonidos-sutiles.sh en el repo de Mau.
+const CLICK = 0.16, TECLA = 0.12, SHUTTER = 0.2, WHOOSH = 0.14;
+const tecla = (a: number, n: number, paso = 0.09): [number, string, number][] => Array.from({length: n}).map((_, k) => [a + k * paso, 'mf-tecla', TECLA]);
+const c = (t: number): [number, string, number] => [t, 'mf-click', CLICK];
+const sh = (t: number): [number, string, number] => [t, 'mf-shutter', SHUTTER];
+const w = (t: number): [number, string, number] => [t, 'mf-whoosh', WHOOSH];
 const SFX: [number, string, number][] = [
-  
-  [7.93, 'whoosh', 0.35], [8.02, 'pop', 0.45], ...tecla(8.42, 8, 0.05), [8.96, 'tictac', 0.45], [9.75, 'alarma', 0.35], [10.8, 'pop', 0.4], [11.3, 'pop', 0.4], [11.98, 'pop', 0.4],
-  [12.46, 'whoosh', 0.3], [14.06, 'pop', 0.4],
-  [15.2, 'pop', 0.4], [15.6, 'ding', 0.35], ...tecla(17.72, 4), [18.04, 'pop', 0.35], [18.96, 'pop', 0.35],
-  [19.64, 'whoosh', 0.3], [20.6, 'ding', 0.35], [21.32, 'kaching', 0.45],
-  [21.92, 'pop', 0.45], [23.6, 'pop', 0.4], [24.74, 'pop', 0.35], [24.96, 'pop', 0.35], [25.12, 'trombon', 0.35],
-  [25.54, 'whoosh', 0.3], [26.7, 'ding', 0.3], [27.1, 'ding', 0.3], [27.38, 'ding', 0.3], [28.0, 'whoosh', 0.25], [28.06, 'pop', 0.45],
-  [28.85, 'pop', 0.4], ...tecla(29.12, 12, 0.11, 0.32), [30.45, 'kaching', 0.5],
-  [30.7, 'whoosh', 0.35], [30.86, 'golpe', 0.6], [31.34, 'pop', 0.4], [31.83, 'kaching', 0.5],
-  [32.55, 'whoosh', 0.3], [33.67, 'pop', 0.3], [33.95, 'pop', 0.3], [34.27, 'pop', 0.3], [34.57, 'pop', 0.3], [34.83, 'pop', 0.3], [35.05, 'tecla', 0.5], [35.31, 'pop', 0.4], [37.31, 'whoosh', 0.35],
-  [37.95, 'ding', 0.35], [38.4, 'ding', 0.3], [38.8, 'ding', 0.3], [39.16, 'ding', 0.3],
-  [39.56, 'whoosh', 0.3], [40.13, 'tecla', 0.35], [41.13, 'kaching', 0.55],
-  [41.63, 'whoosh', 0.3], [42.56, 'pop', 0.4], [42.86, 'pop', 0.4], [43.1, 'pop', 0.4], [43.4, 'pop', 0.4], [43.8, 'golpe', 0.5],
-  [44.62, 'pop', 0.45], [45.32, 'whoosh', 0.3], [46.3, 'boing', 0.45],
-  [48.78, 'pop', 0.5], [48.95, 'pop', 0.35], [49.55, 'camara', 0.55], [49.6, 'ding', 0.35], [DUR_VIDEO, 'whoosh', 0.3],
+  // 1 · la fila
+  w(7.93), c(8.02), ...tecla(8.42, 8, 0.05), c(8.96), sh(9.75), c(10.8), c(11.3), c(11.98),
+  // pero… / un día antes
+  w(12.46), c(14.06),
+  // WhatsApp
+  c(15.2), c(15.6), ...tecla(17.72, 4), c(18.04), c(18.96),
+  // equipo listo
+  w(19.64), c(20.6), sh(21.32),
+  // 2 · las clases
+  c(21.92), c(23.6), c(24.74), c(24.96), c(25.12),
+  // la IA contesta
+  w(25.54), c(26.7), c(27.1), c(27.38), w(28.0), c(28.06),
+  // agenda que se llena
+  c(28.85), ...tecla(29.12, 12, 0.11), sh(30.45),
+  // 3 · lo que más dinero deja
+  w(30.7), c(30.86), c(31.34), sh(31.83),
+  // contactos del año pasado
+  w(32.55), ...tecla(33.67, 5, 0.29), c(35.05), c(35.31), w(37.31),
+  // hoy nevó
+  c(37.95), c(38.4), c(38.8),
+  // la semana se llena
+  w(39.56), ...tecla(40.13, 7, 0.12), sh(41.13),
+  // cualquier negocio con reservas
+  w(41.63), c(42.56), c(42.86), c(43.1), c(43.4), c(43.8),
+  // mándaselo / comenta
+  c(44.62), w(45.32), c(46.3),
+  // sígueme
+  c(48.78), c(48.95), sh(49.55), w(DUR_VIDEO),
 ];
 const Sonidos: React.FC = () => {
   const {fps} = useVideoConfig();

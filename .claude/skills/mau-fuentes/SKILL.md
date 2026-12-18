@@ -181,6 +181,9 @@ Ideas para variar en otros temas (mismo sistema): dashboard con métricas que su
 
 ## Sonidos (`editor-video/public/sfx/`)
 
+**Actualización de Pau (dic 2026, reel 02): manda sobre la tabla de abajo.** Los efectos estaban muy fuertes y no le gustan los dings, boings, tic-tac, alarma, trombón ni golpes. Usa solo cuatro, **bajitos**: `mf-click` (algo aparece), `mf-tecla` (typewriting: texto, listas, casillas), `mf-shutter` (camera shutter: logro, sello, "seguir") y `mf-whoosh` (cambio de escena o zoom). Están en `sfx/sutiles/` (los genera `sfx/sonidos-sutiles.sh`, hechos a partir de su referencia "sound effects breakdown"); cópialos a `editor-video/public/sfx/` con el prefijo `mf-`. Volúmenes: click 0.16, tecla 0.12, shutter 0.2, whoosh 0.14.
+
+
 Sincroniza un sonido con **cada** animación. Volúmenes entre 0.25 y 0.7, por debajo de la voz.
 
 | Momento | Sonido |
