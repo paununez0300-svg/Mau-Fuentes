@@ -285,7 +285,7 @@ const Whats: React.FC = () => {
           </div>
           <div style={{padding: 30, display: 'flex', flexDirection: 'column', gap: 18}}>
             <div style={{alignSelf: 'center', fontWeight: 700, fontSize: 28, color: K.grisTxt, background: K.gris, padding: '6px 18px', borderRadius: 12, ...fade(frame, 17.34)}}>un día antes</div>
-            <Burbuja at={17.06} mia>¡Hola, Ana! Mañana es tu clase 🎿</Burbuja>
+            <Burbuja at={15.6} mia>¡Hola, Ana! Mañana es tu clase de esquí</Burbuja>
             <Escribiendo from={17.7} to={18.04} />
             <Burbuja at={18.04} mia>¿Me pasas tu talla, peso y nivel?</Burbuja>
             <Burbuja at={18.96}>27 · 62 kg · principiante</Burbuja>
@@ -507,7 +507,7 @@ const Semana: React.FC = () => {
 
 // el título, tarde: cualquier negocio con reservas
 const Negocios: React.FC = () => {
-  const items: [number, string, number][] = [[42.56, '🏨 hoteles', -3], [42.86, '🍽️ restaurantes', 2], [43.1, '💆 spas', -2], [43.4, '🦷 consultorios', 3]];
+  const items: [number, string, number][] = [[42.56, '🏨 hoteles', -3], [42.86, '🍴 restaurantes', 2], [43.1, '💆 spas', -2], [43.4, '🏥 clínicas', 3]];
   return (
     <div style={{position: 'absolute', left: ZX, width: ZW, top: 250, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '18px 16px'}}>
       {items.map(([at, s, r]) => <Chip key={s} at={at} tam={46} r={r}>{s}</Chip>)}
@@ -595,7 +595,7 @@ const SFX: [number, string, number][] = [
   [3.4, 'whoosh', 0.3], [3.86, 'pop', 0.4], [5.1, 'whoosh', 0.3], [5.18, 'pop', 0.35], [5.3, 'pop', 0.35], [5.42, 'boing', 0.4],
   [7.93, 'whoosh', 0.35], [8.02, 'pop', 0.45], ...tecla(8.42, 8, 0.05), [8.96, 'tictac', 0.45], [9.75, 'alarma', 0.35], [10.8, 'pop', 0.4], [11.3, 'pop', 0.4], [11.98, 'pop', 0.4],
   [12.46, 'golpe', 0.65], [12.46, 'whoosh', 0.3], [14.06, 'pop', 0.4],
-  [15.13, 'whoosh', 0.4], [17.06, 'ding', 0.35], ...tecla(17.72, 4), [18.04, 'pop', 0.35], [18.96, 'pop', 0.35],
+  [15.13, 'whoosh', 0.4], [15.6, 'ding', 0.35], ...tecla(17.72, 4), [18.04, 'pop', 0.35], [18.96, 'pop', 0.35],
   [19.64, 'whoosh', 0.3], [20.6, 'ding', 0.35], [21.32, 'kaching', 0.45],
   [21.8, 'whoosh', 0.35], [21.92, 'pop', 0.45], [22.34, 'pop', 0.4], [23.6, 'pop', 0.4], [24.74, 'pop', 0.35], [24.96, 'pop', 0.35], [25.12, 'trombon', 0.35],
   [25.54, 'whoosh', 0.3], [26.7, 'ding', 0.3], [27.1, 'ding', 0.3], [27.38, 'ding', 0.3], [28.0, 'whoosh', 0.25], [28.06, 'pop', 0.45],
