@@ -214,3 +214,5 @@ Su voz siempre es la original (sin efectos), con el audio a −14 LUFS. La músi
 - Sellos o chips encima de la cara ("DATO REAL", "comenta A, B o C").
 - Dibujitos a mano.
 - Subtítulos grandes con cajas azules en las palabras clave arriba de la cabeza (los cambió por los de Montserrat al pecho).
+- (Reel 02, dic 2026) Tapar o difuminar el título que Pau ya le puso al video: se queda tal cual, sin gancho encima ni zoom mientras aparece.
+- (Reel 02) Mau en tarjeta con marco, celular encima de él o pantallas blancas/negras que lo saquen de cuadro: Mau va **siempre en pantalla completa y sin marcos**. Nada de animaciones que tapen mucho: gráficos chicos arriba de la cabeza (o sobre tomas sin él) y sin barrido azul a pantalla completa. Esto manda sobre el modo "infografía sobre blanco", "pantalla negra de frase" y "celular" de arriba.
